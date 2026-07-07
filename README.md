@@ -79,6 +79,28 @@ src
 
 ---
 
+### What happens
+1. Post a transaction to Transaction Service
+2. Kafka event fires automatically
+3. Notification Service receives the event
+4. Alert saved to DB
+
+## How to Run Locally
+
+### Prerequisites
+- Java 21
+- Maven 3.9+
+- docker-compose running from transaction-service repo
+
+### Step 1 — Start Infrastructure (if not already running)
+cd smartpay-transaction-service
+docker-compose up -d
+
+### Step 2 — Run Notification Service
+cd smartpay-notification-service
+mvn spring-boot:run
+
+
 ## Author
 
 Shekhar Molaj
